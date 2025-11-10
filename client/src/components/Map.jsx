@@ -1,9 +1,9 @@
 import '../assets/styles/Map.css';
-import countryMap from'../assets/images/map.jpg';
-import halifax from'../assets/images/halifax.jpg';
-import montreal from'../assets/images/montreal.jpg';
-import toronto from'../assets/images/toronto.jpg';
-import calgary from'../assets/images/calgary.jpg';
+import countryMap from'../assets/images/map.webp';
+import halifax from'../assets/images/halifax.webp';
+import montreal from'../assets/images/montreal.webp';
+import toronto from'../assets/images/toronto.webp';
+import calgary from'../assets/images/calgary.webp';
 import vancouver from'../assets/images/vancouver.jpg';
 
 function Map({zoomedInCity = ''}){
