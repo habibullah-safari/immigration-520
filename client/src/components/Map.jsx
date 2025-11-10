@@ -4,7 +4,7 @@ import halifax from'../assets/images/halifax.webp';
 import montreal from'../assets/images/montreal.webp';
 import toronto from'../assets/images/toronto.webp';
 import calgary from'../assets/images/calgary.webp';
-import vancouver from'../assets/images/vancouver.jpg';
+import vancouver from'../assets/images/vancouver.webp';
 
 function Map({zoomedInCity = ''}){
   return (
