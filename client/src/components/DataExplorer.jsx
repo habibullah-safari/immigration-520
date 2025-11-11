@@ -1,5 +1,5 @@
 import { useMemo, useState, Suspense, lazy } from 'react';
-const Chart = lazy( ()=>  import('./Chart') ) ;
+const Chart = lazy( ()=>  import('./Chart') );
 import '../assets/styles/DataExplorer.css';
 
 const cities = [
@@ -332,14 +332,14 @@ export default function DataExplorer() {
                 </div>
               }
               <Suspense fallback ={<p> Loading chart...</p>}>
-              <Chart
-                data={primaryData}
-                title={`${activeCity} – ${activeDataType}`}
-                xLabel="Count"
-                yLabel={
-                  activeDataType === 'immigration' ? 'Country' : 'Language'
-                }
-              />
+                <Chart
+                  data={primaryData}
+                  title={`${activeCity} – ${activeDataType}`}
+                  xLabel="Count"
+                  yLabel={
+                    activeDataType === 'immigration' ? 'Country' : 'Language'
+                  }
+                />
               </Suspense>
             </article>
 
@@ -360,16 +360,16 @@ export default function DataExplorer() {
                   </div>
                 }
                 <Suspense fallback={<p> Loading chart...</p>}>
-                <Chart
-                  data={comparisonData}
-                  title={`${activeComparisonCity} – ${activeDataType}`}
-                  xLabel="Count"
-                  yLabel={
-                    activeDataType === 'immigration'
-                      ? 'Country'
-                      : 'Language'
-                  }
-                />
+                  <Chart
+                    data={comparisonData}
+                    title={`${activeComparisonCity} – ${activeDataType}`}
+                    xLabel="Count"
+                    yLabel={
+                      activeDataType === 'immigration'
+                        ? 'Country'
+                        : 'Language'
+                    }
+                  />
                 </Suspense>
               </article>
             }
@@ -380,19 +380,19 @@ export default function DataExplorer() {
           <h3>Example Data Preview</h3>
           <div className="chart-grid">
             <article className="chart-container">
-            <Suspense fallback={<p> Loading chart preview...</p>}>
-              <Chart
-                data={[
-                  { label: 'India', value: 4200 },
-                  { label: 'China', value: 3800 },
-                  { label: 'Philippines', value: 2500 },
-                  { label: 'United Kingdom', value: 1900 },
-                  { label: 'France', value: 1600 }
-                ]}
-                title="Sample Immigration Data"
-                xLabel="Number of Immigrants"
-                yLabel="Country of Origin"
-              />
+              <Suspense fallback={<p> Loading chart preview...</p>}>
+                <Chart
+                  data={[
+                    { label: 'India', value: 4200 },
+                    { label: 'China', value: 3800 },
+                    { label: 'Philippines', value: 2500 },
+                    { label: 'United Kingdom', value: 1900 },
+                    { label: 'France', value: 1600 }
+                  ]}
+                  title="Sample Immigration Data"
+                  xLabel="Number of Immigrants"
+                  yLabel="Country of Origin"
+                />
               </Suspense>
             </article>
             <article className="chart-container">
