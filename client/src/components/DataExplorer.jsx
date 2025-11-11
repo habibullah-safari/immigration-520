@@ -1,4 +1,4 @@
-import { useMemo, useState, Suspense, lazy } from 'react';
+import { useMemo, useState, Suspense } from 'react';
 //const Chart = lazy( ()=>  import('./Chart') );
 // import only the used features of Chart library
 import { Chart, ArcElement, Tooltip, Legend } from 'chart.js';
