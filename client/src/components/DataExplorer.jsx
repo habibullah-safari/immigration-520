@@ -1,10 +1,8 @@
 import { useMemo, useState, Suspense } from 'react';
-//const Chart = lazy( ()=>  import('./Chart') );
+const Chart = lazy( ()=>  import('./Chart') );
 // import only the used features of Chart library
-import { Chart, ArcElement, Tooltip, Legend } from 'chart.js';
-Chart.register(ArcElement, Tooltip, Legend);
-
-
+// import { Chart, ArcElement, Tooltip, Legend } from 'chart.js';
+// Chart.register(ArcElement, Tooltip, Legend);
 
 import '../assets/styles/DataExplorer.css';
 
