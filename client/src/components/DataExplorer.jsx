@@ -380,6 +380,7 @@ export default function DataExplorer() {
           <h3>Example Data Preview</h3>
           <div className="chart-grid">
             <article className="chart-container">
+            <Suspense fallback={<p> Loading chart preview...</p>}>
               <Chart
                 data={[
                   { label: 'India', value: 4200 },
@@ -392,6 +393,7 @@ export default function DataExplorer() {
                 xLabel="Number of Immigrants"
                 yLabel="Country of Origin"
               />
+              </Suspense>
             </article>
             <article className="chart-container">
               <Chart
