@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import Chart from './Chart';
+import { useMemo, useState, Suspense, lazy } from 'react';
+const Chart = lazy( ()=>  import('./Chart') ) ;
 import '../assets/styles/DataExplorer.css';
 
 const cities = [
@@ -331,6 +331,7 @@ export default function DataExplorer() {
                   </p>
                 </div>
               }
+              <Suspense fallback ={<p> Loading chart...</p>}>
               <Chart
                 data={primaryData}
                 title={`${activeCity} – ${activeDataType}`}
@@ -339,6 +340,7 @@ export default function DataExplorer() {
                   activeDataType === 'immigration' ? 'Country' : 'Language'
                 }
               />
+              </Suspense>
             </article>
 
             {/* Comparison City */}
@@ -357,6 +359,7 @@ export default function DataExplorer() {
                     </p>
                   </div>
                 }
+                <Suspense fallback={<p> Loading chart...</p>}>
                 <Chart
                   data={comparisonData}
                   title={`${activeComparisonCity} – ${activeDataType}`}
@@ -367,6 +370,7 @@ export default function DataExplorer() {
                       : 'Language'
                   }
                 />
+                </Suspense>
               </article>
             }
           </div>

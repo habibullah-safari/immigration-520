@@ -1,4 +1,4 @@
-import { lazy } from 'react'; 
+import { Suspense, lazy } from 'react'; 
 
 import { useInView } from 'react-intersection-observer';
 import { useEffect, useState } from 'react';
