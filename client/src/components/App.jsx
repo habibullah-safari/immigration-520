@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react'; 
+import { lazy } from 'react'; 
 
 import { useInView } from 'react-intersection-observer';
 import { useEffect, useState } from 'react';
@@ -7,7 +7,7 @@ import '../assets/styles/App.css';
 const HeroSection = lazy( () => import('./HeroSection') );
 const DataExplorer = lazy( () => import('./DataExplorer') );
 const Map = lazy( () =>  import('./Map') );
-const Footer = lazy( () => import('./Footer') ) ;
+const Footer = lazy( () => import('./Footer') );
 
 function App() {
   // A google search on how I can track the position of React elements
