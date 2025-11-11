@@ -1,3 +1,4 @@
+import compression from 'compression';
 import city from './routers/cityRouter.mjs';
 import immigration from './routers/immigrationRouter.mjs';
 import languages from './routers/languagesRouter.mjs';
