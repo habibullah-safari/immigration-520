@@ -9,6 +9,8 @@ import { SwaggerTheme, SwaggerThemeNameEnum } from 'swagger-themes';
 import express from 'express';
 
 const app = express();
+// compression
+app.use(Compression());
 const theme = new SwaggerTheme();
 
 const swaggerDefinition = {
