@@ -8,7 +8,7 @@ const HeroSection = lazy( () => import('./HeroSection') );
 const DataExplorer = lazy( () => import('./DataExplorer') );
 const Map = lazy( () =>  import('./Map') );
 const Footer = lazy( () => import('./Footer') );
-
+const City = lazy( () => inport('./City'))
 function App() {
   // A google search on how I can track the position of React elements
   // lead me to the react intersction observer (plus I think this was
