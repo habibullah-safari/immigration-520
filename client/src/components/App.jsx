@@ -231,19 +231,29 @@ function App() {
 
   return (
     <>
-      <HeroSection />
-      <Map zoomedInCity={currentZoomedCity} />
+      <Suspense fallback={<p>Loading hero...</p>}>
+        <HeroSection />
+      </Suspense>
+
+      <Suspense fallback={<p>Loading map...</p>}>
+        <Map zoomedInCity={currentZoomedCity} />
+      </Suspense>
 
       {displayContextText()}
 
-      <City cityName="halifax" ref={halifaxRef} cityData={cityData.halifax}/>
-      <City cityName="montreal" ref={montrealRef} cityData={cityData.montreal}/>
-      <City cityName="toronto" ref={torontoRef} cityData={cityData.toronto}/>
-      <City cityName="calgary" ref={calgaryRef} cityData={cityData.calgary}/>
-      <City cityName="vancouver" ref={vancouverRef} cityData={cityData.vancouver}/>
-
-      <DataExplorer />
-      <Footer />
+      <Suspense fallback={<p>Loading cities...</p>}>
+        <City cityName="halifax" ref={halifaxRef} cityData={cityData.halifax}/>
+        <City cityName="montreal" ref={montrealRef} cityData={cityData.montreal}/>
+        <City cityName="toronto" ref={torontoRef} cityData={cityData.toronto}/>
+        <City cityName="calgary" ref={calgaryRef} cityData={cityData.calgary}/>
+        <City cityName="vancouver" ref={vancouverRef} cityData={cityData.vancouver}/>
+      </Suspense>
+      <Suspense fallback={<p>Loading data explorer...</p>}>
+        <DataExplorer />
+      </Suspense>
+      <Suspense fallback={<p>Loading hero...</p>}>
+        <Footer />
+      </Suspense>
     </>
   );
 }
