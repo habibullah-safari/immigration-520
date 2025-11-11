@@ -10,7 +10,7 @@ import express from 'express';
 
 const app = express();
 // compression
-app.use(Compression());
+app.use(compression());
 const theme = new SwaggerTheme();
 
 const swaggerDefinition = {
