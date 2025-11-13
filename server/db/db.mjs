@@ -1,7 +1,12 @@
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import process from 'node:process';
 
-process.loadEnvFile();
+
+try {
+  process.loadEnvFile();
+} catch (error) {
+  console.log(`No .env file found, using environment variables: ${error}`);
+}
 
 /**
  * Environment setup
