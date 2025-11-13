@@ -1,10 +1,13 @@
 import { useInView } from 'react-intersection-observer';
-import { useEffect, useState } from 'react';
 import '../assets/styles/App.css';
 import HeroSection from './HeroSection';
 import DataExplorer from './DataExplorer';
 import Map from './Map';
-import City from './City';
+import HalifaxCity from './HalifaxCity';
+import MontrealCity from './MontrealCity'; 
+import TorontoCity from './TorontoCity';
+import CalgaryCity from './CalgaryCity';
+import VancouverCity from './VancouverCity';
 import Footer from './Footer';
 
 function App() {
@@ -19,14 +22,6 @@ function App() {
   const { ref: calgaryRef, inView: calgaryInView } = useInView();
   const { ref: vancouverRef, inView: vancouverInView } =
     useInView();
-
-  const [cityData, setCityData] = useState({
-    halifax: { immigration: [], languages: [] },
-    montreal: { immigration: [], languages: [] },
-    toronto: { immigration: [], languages: [] },
-    calgary: { immigration: [], languages: [] },
-    vancouver: { immigration: [], languages: [] },
-  });
 
   // Determine the currently zoomed city based on scroll position
   const currentZoomedCity = vancouverInView
@@ -67,165 +62,6 @@ function App() {
     );
   }
 
-  // fetch Halifax info when Halifax section is in view
-  useEffect(()=>{
-    if (halifaxInView){
-      // don't fetch data if already fetched
-      if (cityData['halifax'].immigration.length > 0) return;
-      if (cityData['halifax'].languages.length > 0) return;
-      Promise.all([
-        fetch(`/api/immigration/halifax`),
-        fetch(`/api/languages/halifax`),
-      ]).
-        then(([immigrationResponse, languageResponse]) => {
-          // Process the responses into JSON concurrently
-          return Promise.all([
-            immigrationResponse.json(),
-            languageResponse.json(),
-          ]);
-        }).
-        then(([immigrationData, languageData]) => {
-          // Update the state with the combined data
-          setCityData(prevData => ({
-            ...prevData,
-            ['halifax']: { immigration: immigrationData, languages: languageData },
-          }));
-        }).
-        catch(error => {
-          // Handle any errors that occurred in the chain
-          console.error(error);
-        });
-    }
-
-  }, [halifaxInView, cityData]);
-
-  // fetch Montreal info when Montreal section is in view
-  useEffect(()=>{
-    if (montrealInView){
-      // don't fetch data if already fetched
-      if (cityData['montreal'].immigration.length > 0) return;
-      if (cityData['montreal'].languages.length > 0) return;
-  
-      Promise.all([
-        fetch(`/api/immigration/montréal`),
-        fetch(`/api/languages/montréal`),
-      ]).
-        then(([immigrationResponse, languageResponse]) => {
-          // Process the responses into JSON concurrently
-          return Promise.all([
-            immigrationResponse.json(),
-            languageResponse.json(),
-          ]);
-        }).
-        then(([immigrationData, languageData]) => {
-          // Update the state with the combined data
-          setCityData(prevData => ({
-            ...prevData,
-            ['montreal']: { immigration: immigrationData, languages: languageData },
-          }));
-        }).
-        catch(error => {
-          // Handle any errors that occurred in the chain
-          console.error(error);
-        });
-    }
-  }, [montrealInView, cityData]);
-
-  // fetch Toronto info when Toronto section is in view
-  useEffect(()=>{
-    if (torontoInView){
-      // don't fetch data if already fetched
-      if (cityData['toronto'].immigration.length > 0) return;
-      if (cityData['toronto'].languages.length > 0) return;
-  
-      Promise.all([
-        fetch(`/api/immigration/toronto`),
-        fetch(`/api/languages/toronto`),
-      ]).
-        then(([immigrationResponse, languageResponse]) => {
-          // Process the responses into JSON concurrently
-          return Promise.all([
-            immigrationResponse.json(),
-            languageResponse.json(),
-          ]);
-        }).
-        then(([immigrationData, languageData]) => {
-          // Update the state with the combined data
-          setCityData(prevData => ({
-            ...prevData,
-            ['toronto']: { immigration: immigrationData, languages: languageData },
-          }));
-        }).
-        catch(error => {
-          // Handle any errors that occurred in the chain
-          console.error(error);
-        });
-    }
-  }, [torontoInView, cityData]);
-
-  // fetch Calgary info when Calgary section is in view
-  useEffect(()=>{
-    if (calgaryInView){
-      // don't fetch data if already fetched
-      if (cityData['calgary'].immigration.length > 0) return;
-      if (cityData['calgary'].languages.length > 0) return;
-  
-      Promise.all([
-        fetch(`/api/immigration/calgary`),
-        fetch(`/api/languages/calgary`),
-      ]).
-        then(([immigrationResponse, languageResponse]) => {
-          // Process the responses into JSON concurrently
-          return Promise.all([
-            immigrationResponse.json(),
-            languageResponse.json(),
-          ]);
-        }).
-        then(([immigrationData, languageData]) => {
-          // Update the state with the combined data
-          setCityData(prevData => ({
-            ...prevData,
-            ['calgary']: { immigration: immigrationData, languages: languageData },
-          }));
-        }).
-        catch(error => {
-          // Handle any errors that occurred in the chain
-          console.error(error);
-        });
-    }
-  }, [calgaryInView, cityData]);
-
-  // fetch Vancouver info when Vancouver section is in view
-  useEffect(()=>{
-    if (vancouverInView){
-      // don't fetch data if already fetched
-      if (cityData['vancouver'].immigration.length > 0) return;
-      if (cityData['vancouver'].languages.length > 0) return;
-  
-      Promise.all([
-        fetch(`/api/immigration/vancouver`),
-        fetch(`/api/languages/vancouver`),
-      ]).
-        then(([immigrationResponse, languageResponse]) => {
-          // Process the responses into JSON concurrently
-          return Promise.all([
-            immigrationResponse.json(),
-            languageResponse.json(),
-          ]);
-        }).
-        then(([immigrationData, languageData]) => {
-          // Update the state with the combined data
-          setCityData(prevData => ({
-            ...prevData,
-            ['vancouver']: { immigration: immigrationData, languages: languageData },
-          }));
-        }).
-        catch(error => {
-          // Handle any errors that occurred in the chain
-          console.error(error);
-        });
-    }
-  }, [vancouverInView, cityData]);
 
   return (
     <>
@@ -234,11 +70,11 @@ function App() {
 
       {displayContextText()}
 
-      <City cityName="halifax" ref={halifaxRef} cityData={cityData.halifax}/>
-      <City cityName="montreal" ref={montrealRef} cityData={cityData.montreal}/>
-      <City cityName="toronto" ref={torontoRef} cityData={cityData.toronto}/>
-      <City cityName="calgary" ref={calgaryRef} cityData={cityData.calgary}/>
-      <City cityName="vancouver" ref={vancouverRef} cityData={cityData.vancouver}/>
+      <HalifaxCity cityInView={halifaxInView} reference={halifaxRef}/>
+      <MontrealCity cityInView={montrealInView} reference={montrealRef}/>
+      <TorontoCity cityInView={torontoInView} reference={torontoRef}/>
+      <CalgaryCity cityInView={calgaryInView} reference={calgaryRef}/>
+      <VancouverCity cityInView={vancouverInView} reference={vancouverRef}/>
 
       <DataExplorer />
       <Footer />
