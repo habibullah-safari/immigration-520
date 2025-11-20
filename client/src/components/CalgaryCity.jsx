@@ -86,6 +86,7 @@ function CalgaryCity({cityInView, reference}){
             title="The Leading 15 Origin Countries of Immigrants to Calgary(1991 - 2000)"
             classes="text-chart-group__chart"
           />
+
         </section>
         <section className="text-chart-group__left">
 

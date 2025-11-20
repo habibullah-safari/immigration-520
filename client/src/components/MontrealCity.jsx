@@ -1,5 +1,4 @@
 import { useState, useEffect, Suspense, lazy} from 'react';
-
 import '../assets/styles/City.css';
 
 import normalizeLanguageData from '../utils/NormalizeLanguageData.js';
