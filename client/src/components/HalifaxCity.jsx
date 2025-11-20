@@ -1,13 +1,21 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { useState, useEffect} from 'react';
 =======
 import { useState, useEffect, Suspense } from 'react';
 >>>>>>> bc1f140 (Import Suspense)
 import '../assets/styles/City.css';
 import Chart from './Chart';
+=======
+import { useState, useEffect, Suspense, lazy} from 'react';
+import '../assets/styles/City.css';
+>>>>>>> 2d5124c (Import lazy)
 
 import normalizeLanguageData from '../utils/NormalizeLanguageData.js';
 import normalizeImmigrationData from '../utils/NormalizeImmigrationData.js';
+
+const Chart = lazy( ()=> import('./Chart') );
+
 
 /**
  * @param {boolean} cityInView flag to determine if the city of halifax is in view

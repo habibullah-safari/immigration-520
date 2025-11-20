@@ -93,7 +93,12 @@ function App() {
               <DataExplorer />
             </Suspense>
           )}
+<<<<<<< HEAD
           </div>
+=======
+        </div>
+        
+>>>>>>> 2d5124c (Import lazy)
         <Footer />
       </section>
     </>
