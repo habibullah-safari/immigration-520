@@ -11,7 +11,6 @@ const TorontoCity = lazy( () => import('./TorontoCity') );
 const CalgaryCity = lazy( () => import('./CalgaryCity') );
 const VancouverCity = lazy( () => import('./VancouverCity') );
 const Footer = lazy( () => import('./Footer') );
-const whiteCurve = lazy( () => import('') );
 
 import whiteCurve from '../assets/images/white-curve.webp';
 
