@@ -27,6 +27,12 @@ function App() {
   const { ref: vancouverRef, inView: vancouverInView } =
     useInView();
 
+  // intersection observer for dataExplorer
+  const {ref : DataExplorerRef, inView: DataExplorerInview} = useInView({
+    triggerOnce: true,
+    threshold:0.1
+  });
+
   // Determine the currently zoomed city based on scroll position
   const currentZoomedCity = vancouverInView
     ? 'vancouver'
@@ -79,7 +85,14 @@ function App() {
         <CalgaryCity cityInView={calgaryInView} reference={calgaryRef}/>
         <VancouverCity cityInView={vancouverInView} reference={vancouverRef}/>
 
-        <DataExplorer />
+        <div ref={DataExplorerRef}>
+          {DataExplorerInview && (
+            <Suspense fallback={<p> Loading DataExplorer...</p>}>
+              <DataExplorer />
+            </Suspense>
+          )}
+          </div>
+
         <Footer />
       </section>
     </>
