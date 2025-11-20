@@ -73,22 +73,22 @@ function HalifaxCity({cityInView, reference}){
             masses to North America.
             </p>
           </section>
-           <Suspense fallback={<p>Loading data chart...</p>}>
-          <Chart 
-            data={immigrationDataset1}
-            title="Immigration patterns before 1980"
-            classes="text-chart-group__chart"
-          />
+          <Suspense fallback={<p>Loading data chart...</p>}>
+            <Chart 
+              data={immigrationDataset1}
+              title="Immigration patterns before 1980"
+              classes="text-chart-group__chart"
+            />
           </Suspense>
         </section>
 
         <section className="text-chart-group__left">
-           <Suspense fallback={<p>Loading data chart...</p>}>
-          <Chart
-            data={languageData}
-            title="Top 10 languages spoken (excluding English)"
-            classes="text-chart-group__chart"
-          />
+          <Suspense fallback={<p>Loading data chart...</p>}>
+            <Chart
+              data={languageData}
+              title="Top 10 languages spoken (excluding English)"
+              classes="text-chart-group__chart"
+            />
           </Suspense>
 
           <section className="text-chart-group__texts">
@@ -136,12 +136,12 @@ function HalifaxCity({cityInView, reference}){
             free admission to municipal recreation facilities and programs
             </p>
           </section>
-           <Suspense fallback={<p>Loading data chart...</p>}>
-          <Chart
-            data={immigrationDataset2}
-            title="Immigration patterns from 2016 to 2021"
-            classes="text-chart-group__chart"
-          />
+          <Suspense fallback={<p>Loading data chart...</p>}>
+            <Chart
+              data={immigrationDataset2}
+              title="Immigration patterns from 2016 to 2021"
+              classes="text-chart-group__chart"
+            />
           </Suspense>
         </section>
 

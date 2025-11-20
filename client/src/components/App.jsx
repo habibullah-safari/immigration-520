@@ -86,13 +86,12 @@ function App() {
         <VancouverCity cityInView={vancouverInView} reference={vancouverRef}/>
 
         <div ref={DataExplorerRef}>
-          {DataExplorerInview && (
+          {DataExplorerInview && 
             <Suspense fallback={<p> Loading DataExplorer...</p>}>
               <DataExplorer />
             </Suspense>
-          )}
+          }
         </div>
-        
         <Footer />
       </section>
     </>
