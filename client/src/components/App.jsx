@@ -3,19 +3,18 @@ import { useInView } from 'react-intersection-observer';
 import '../assets/styles/App.css';
 import HeroSection from './HeroSection';
 
-const DataExplorer = lazy( ()=> inport('./DataExplorer') );
-import Map from './Map';
-import HalifaxCity from './HalifaxCity';
-import MontrealCity from './MontrealCity'; 
-import TorontoCity from './TorontoCity';
-import CalgaryCity from './CalgaryCity';
-import VancouverCity from './VancouverCity';
-import Footer from './Footer';
+const DataExplorer = lazy( ()=> import('./DataExplorer') );
+const Map = lazy( ()=> import('./Map') );
+const HalifaxCity = lazy( ()=> import('./HalifaxCity') );
+const MontrealCity = lazy( () => import('./MontrealCity') ); 
+const TorontoCity = lazy( () => import('./TorontoCity') );
+const CalgaryCity = lazy( () => import('./CalgaryCity') );
+const VancouverCity = lazy( () => import('./VancouverCity') );
+const Footer = lazy( () => import('./Footer') );
+const whiteCurve = lazy( () => import('') );
+
 import whiteCurve from '../assets/images/white-curve.webp';
 
-
-// import { Suspense, lazy } from 'react'; 
-// const Map = lazy( () =>  import('./Map') );
 // <Suspense fallback={<p>Loading data explorer...</p>}>
 //       <DataExplorer />
 // </Suspense>
