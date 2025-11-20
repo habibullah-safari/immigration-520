@@ -1,5 +1,6 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { useState, useEffect} from 'react';
 =======
 import { useState, useEffect, Suspense } from 'react';
@@ -8,6 +9,9 @@ import '../assets/styles/City.css';
 import Chart from './Chart';
 =======
 import { useState, useEffect, Suspense, lazy} from 'react';
+=======
+import { useState, useEffect, Suspense} from 'react';
+>>>>>>> b10b406 (Remove lazy and suspense from city components)
 import '../assets/styles/City.css';
 >>>>>>> 2d5124c (Import lazy)
 
@@ -15,7 +19,6 @@ import normalizeLanguageData from '../utils/NormalizeLanguageData.js';
 import normalizeImmigrationData from '../utils/NormalizeImmigrationData.js';
 
 const Chart = lazy( ()=> import('./Chart') );
-
 
 /**
  * @param {boolean} cityInView flag to determine if the city of halifax is in view
@@ -89,6 +92,7 @@ function HalifaxCity({cityInView, reference}){
             </p>
           </section>
 <<<<<<< HEAD
+<<<<<<< HEAD
 
            <Suspense fallback={<p>Loading data chart...</p>}>
           <Chart 
@@ -98,18 +102,24 @@ function HalifaxCity({cityInView, reference}){
           />
 =======
           <Suspense fallback={<p>Loading data chart...</p>}>
+=======
+>>>>>>> b10b406 (Remove lazy and suspense from city components)
             <Chart 
               data={immigrationDataset1}
               title="Immigration patterns before 1980"
               classes="text-chart-group__chart"
             />
+<<<<<<< HEAD
 >>>>>>> 79bf62b (Solve conflicts)
           </Suspense>
+=======
+>>>>>>> b10b406 (Remove lazy and suspense from city components)
         </section>
 
         <section className="text-chart-group__left">
 
           <Suspense fallback={<p>Loading data chart...</p>}>
+
             <Chart
               data={languageData}
               title="Top 10 languages spoken (excluding English)"
@@ -163,13 +173,11 @@ function HalifaxCity({cityInView, reference}){
             free admission to municipal recreation facilities and programs
             </p>
           </section>
-          <Suspense fallback={<p>Loading data chart...</p>}>
             <Chart
               data={immigrationDataset2}
               title="Immigration patterns from 2016 to 2021"
               classes="text-chart-group__chart"
             />
-          </Suspense>
         </section>
 
       </section>

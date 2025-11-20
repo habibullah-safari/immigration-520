@@ -8,6 +8,8 @@ import normalizeImmigrationData from '../utils/NormalizeImmigrationData.js';
 
 const Chart = lazy( ()=> import('./Chart') );
 
+// const Chart = lazy( ()=> import('./Chart') );
+
 function CalgaryCity({cityInView, reference}){
   const [cityData, setCityData] = useState({ immigration: [], languages: [] });
 
@@ -92,7 +94,7 @@ function CalgaryCity({cityInView, reference}){
             title="Top 10 languages spoken in Calgary"
             classes="text-chart-group__chart"
           />
-            </Suspense>
+          </Suspense>
           
           <section className="text-chart-group__texts">
             <p>
