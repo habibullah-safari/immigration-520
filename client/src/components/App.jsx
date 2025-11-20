@@ -14,10 +14,6 @@ const Footer = lazy( () => import('./Footer') );
 
 import whiteCurve from '../assets/images/white-curve.webp';
 
-// <Suspense fallback={<p>Loading data explorer...</p>}>
-//       <DataExplorer />
-// </Suspense>
-
 function App() {
   // A google search on how I can track the position of React elements
   // lead me to the react intersction observer (plus I think this was
