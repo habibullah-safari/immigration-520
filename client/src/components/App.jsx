@@ -1,7 +1,9 @@
+import { Suspense, lazy } from 'react'; 
 import { useInView } from 'react-intersection-observer';
 import '../assets/styles/App.css';
 import HeroSection from './HeroSection';
-import DataExplorer from './DataExplorer';
+
+const DataExplorer = lazy( ()=> inport('./DataExplorer') );
 import Map from './Map';
 import HalifaxCity from './HalifaxCity';
 import MontrealCity from './MontrealCity'; 
@@ -10,6 +12,13 @@ import CalgaryCity from './CalgaryCity';
 import VancouverCity from './VancouverCity';
 import Footer from './Footer';
 import whiteCurve from '../assets/images/white-curve.webp';
+
+
+// import { Suspense, lazy } from 'react'; 
+// const Map = lazy( () =>  import('./Map') );
+// <Suspense fallback={<p>Loading data explorer...</p>}>
+//       <DataExplorer />
+// </Suspense>
 
 function App() {
   // A google search on how I can track the position of React elements
