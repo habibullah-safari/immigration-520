@@ -61,11 +61,11 @@ function MontrealCity({cityInView, reference}){
       <section className="montreal-section city-section" ref={reference}>
 
         <section className="text-chart-group__left">
-            <Chart
-              data={immigrationDataset1} 
-              title="Immigration patterns from 1980 to 1990 (Top 10 countries)"
-              classes="text-chart-group__chart"
-            />
+          <Chart
+            data={immigrationDataset1} 
+            title="Immigration patterns from 1980 to 1990 (Top 10 countries)"
+            classes="text-chart-group__chart"
+          />
           <section className="text-chart-group__texts">
             <p>
                   To protect its unique French identity, Quebec took control of
@@ -107,19 +107,19 @@ function MontrealCity({cityInView, reference}){
               sources of new residents that have contributed to the demographic makeup of Montréal.
             </p>
           </section>
-            <Chart
-              data={immigrationDataset2} 
-              title="The Leading 15 Origin Countries of Immigrants (All recorded years)"
-              classes="text-chart-group__chart"
-            />
+          <Chart
+            data={immigrationDataset2} 
+            title="The Leading 15 Origin Countries of Immigrants (All recorded years)"
+            classes="text-chart-group__chart"
+          />
         </section>
 
         <section className="text-chart-group__left">
-            <Chart
-              data={languageData} 
-              title="Top 10 spoken languages"
-              classes="text-chart-group__chart"
-            />
+          <Chart
+            data={languageData} 
+            title="Top 10 spoken languages"
+            classes="text-chart-group__chart"
+          />
           <section className="text-chart-group__texts">
             <p>
                   This blend makes Montréal the only major Canadian city where
