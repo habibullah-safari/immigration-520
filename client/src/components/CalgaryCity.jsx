@@ -1,4 +1,4 @@
-import { useState, useEffect} from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import '../assets/styles/City.css';
 // const Chart = lazy( ()=> import('./Chart') );
 import Chart from './Chart';
