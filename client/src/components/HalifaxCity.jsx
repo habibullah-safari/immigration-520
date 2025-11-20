@@ -1,6 +1,6 @@
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect, Suspense, lazy} from 'react';
 import '../assets/styles/City.css';
-import Chart from './Chart';
+const Chart = lazy( ()=> import('./Chart') );
 
 /**
  * @param {boolean} cityInView flag to determine if the city of halifax is in view

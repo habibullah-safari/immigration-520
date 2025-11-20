@@ -91,8 +91,8 @@ function App() {
               <DataExplorer />
             </Suspense>
           )}
-          </div>
-
+        </div>
+        
         <Footer />
       </section>
     </>

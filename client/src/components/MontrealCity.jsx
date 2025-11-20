@@ -1,6 +1,6 @@
-import { useState, useEffect, Suspense} from 'react';
+import { useState, useEffect, Suspense, lazy} from 'react';
 import '../assets/styles/City.css';
-import Chart from './Chart';
+const Chart = lazy( ()=> import('./Chart') );
 
 function MontrealCity({cityInView, reference}){
   const [languageData, setLanguageData] = useState([]);
