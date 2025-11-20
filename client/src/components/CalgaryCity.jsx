@@ -1,7 +1,7 @@
-import { useState, useEffect, Suspense, lazy} from 'react';
+import { useState, useEffect} from 'react';
 import '../assets/styles/City.css';
-const Chart = lazy( ()=> import('./Chart') );
-
+// const Chart = lazy( ()=> import('./Chart') );
+import Chart from './Chart';
 function CalgaryCity({cityInView, reference}){
   const [cityData, setCityData] = useState({ immigration: [], languages: [] });
 
@@ -73,23 +73,19 @@ function CalgaryCity({cityInView, reference}){
               European nations.
             </p>
           </section>
-          <Suspense fallback={<p>Loading data chart...</p>}>
             <Chart
               data={immigrationChartData}
               title="Leading 15 Origin Countries of Immigrants to Calgary (1991 - 2000)"
               classes="text-chart-group__chart"
             />
-          </Suspense> 
         </section>
         <section className="text-chart-group__left">
 
-          <Suspense fallback={<p>Loading data chart...</p>}>
             <Chart
               data={languagesChartData}
               title="Top 10 languages spoken in Calgary"
               classes="text-chart-group__chart"
             />
-          </Suspense>
           <section className="text-chart-group__texts">
             <p>
               Looking at the two cities head-to-head, you can also see a shared

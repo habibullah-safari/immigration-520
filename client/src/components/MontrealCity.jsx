@@ -1,7 +1,6 @@
-import { useState, useEffect, Suspense, lazy} from 'react';
+import { useState, useEffect} from 'react';
 import '../assets/styles/City.css';
-const Chart = lazy( ()=> import('./Chart') );
-
+import Chart from './Chart';
 function MontrealCity({cityInView, reference}){
   const [languageData, setLanguageData] = useState([]);
   const [immigrationDataset1, setImmigrationDataset1] = useState([]);
@@ -62,13 +61,11 @@ function MontrealCity({cityInView, reference}){
       <section className="montreal-section city-section" ref={reference}>
 
         <section className="text-chart-group__left">
-          <Suspense fallback={<p>Loading data chart...</p>}>
             <Chart
               data={immigrationDataset1} 
               title="Immigration patterns from 1980 to 1990 (Top 10 countries)"
               classes="text-chart-group__chart"
             />
-          </Suspense>
           <section className="text-chart-group__texts">
             <p>
                   To protect its unique French identity, Quebec took control of
@@ -110,23 +107,19 @@ function MontrealCity({cityInView, reference}){
               sources of new residents that have contributed to the demographic makeup of Montréal.
             </p>
           </section>
-          <Suspense fallback={<p>Loading data chart...</p>}>
             <Chart
               data={immigrationDataset2} 
               title="The Leading 15 Origin Countries of Immigrants (All recorded years)"
               classes="text-chart-group__chart"
             />
-          </Suspense>
         </section>
 
         <section className="text-chart-group__left">
-          <Suspense fallback={<p>Loading data chart...</p>}>
             <Chart
               data={languageData} 
               title="Top 10 spoken languages"
               classes="text-chart-group__chart"
             />
-          </Suspense>
           <section className="text-chart-group__texts">
             <p>
                   This blend makes Montréal the only major Canadian city where
