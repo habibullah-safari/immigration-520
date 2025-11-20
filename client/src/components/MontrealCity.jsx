@@ -68,12 +68,12 @@ function MontrealCity({cityInView, reference}){
         </p>
 
         <section className="text-chart-group__left">
-           <Suspense fallback={<p>Loading data chart...</p>}>
-          <Chart
-            data={immigrationDataset1} 
-            title="Immigration patterns from 1980 to 1990 (Top 10 countries)"
-            classes="text-chart-group__chart"
-          />
+          <Suspense fallback={<p>Loading data chart...</p>}>
+            <Chart
+              data={immigrationDataset1} 
+              title="Immigration patterns from 1980 to 1990 (Top 10 countries)"
+              classes="text-chart-group__chart"
+            />
           </Suspense>
           <section className="text-chart-group__texts">
             <p>
@@ -116,23 +116,24 @@ function MontrealCity({cityInView, reference}){
               sources of new residents that have contributed to the demographic makeup of Montréal.
             </p>
           </section>
-           <Suspense fallback={<p>Loading data chart...</p>}>
-          <Chart
-            data={immigrationDataset2} 
-            title="The Leading 15 Origin Countries of Immigrants (All recorded years)"
-            classes="text-chart-group__chart"
-          />
+          <Suspense fallback={<p>Loading data chart...</p>}>
+            <Chart
+              data={immigrationDataset2} 
+              title="The Leading 15 Origin Countries of Immigrants (All recorded years)"
+              classes="text-chart-group__chart"
+            />
           </Suspense>
         </section>
 
         <section className="text-chart-group__left">
 
-         <Suspense fallback={<p>Loading data chart...</p>}>
-          <Chart
-            data={languageData} 
-            title="Top 10 spoken languages"
-            classes="text-chart-group__chart"
-          />
+          <Suspense fallback={<p>Loading data chart...</p>}>
+            <Chart
+              data={languageData} 
+              title="Top 10 spoken languages"
+              classes="text-chart-group__chart"
+            />
+
           </Suspense>
           <section className="text-chart-group__texts">
             <p>
