@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { useState, useEffect} from 'react';
+=======
+import { useState, useEffect, Suspense } from 'react';
+>>>>>>> bc1f140 (Import Suspense)
 import '../assets/styles/City.css';
 import Chart from './Chart';
 

@@ -1,4 +1,5 @@
-import { useState, useEffect} from 'react';
+import { useState, useEffect, Suspense} from 'react';
+
 import '../assets/styles/City.css';
 import Chart from './Chart';
 
