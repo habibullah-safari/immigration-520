@@ -80,6 +80,7 @@ function CalgaryCity({cityInView, reference}){
               European nations.
             </p>
           </section>
+
           <Chart
             data={cityData.immigration}
             title="The Leading 15 Origin Countries of Immigrants to Calgary(1991 - 2000)"
@@ -95,7 +96,6 @@ function CalgaryCity({cityInView, reference}){
             classes="text-chart-group__chart"
           />
           </Suspense>
-          
           <section className="text-chart-group__texts">
             <p>
               Looking at the two cities head-to-head, you can also see a shared

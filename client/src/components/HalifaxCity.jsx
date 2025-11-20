@@ -1,20 +1,5 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import { useState, useEffect} from 'react';
-=======
-import { useState, useEffect, Suspense } from 'react';
->>>>>>> bc1f140 (Import Suspense)
-import '../assets/styles/City.css';
-import Chart from './Chart';
-=======
 import { useState, useEffect, Suspense, lazy} from 'react';
-=======
-import { useState, useEffect, Suspense} from 'react';
->>>>>>> b10b406 (Remove lazy and suspense from city components)
 import '../assets/styles/City.css';
->>>>>>> 2d5124c (Import lazy)
-
 import normalizeLanguageData from '../utils/NormalizeLanguageData.js';
 import normalizeImmigrationData from '../utils/NormalizeImmigrationData.js';
 
@@ -91,29 +76,14 @@ function HalifaxCity({cityInView, reference}){
             masses to North America.
             </p>
           </section>
-<<<<<<< HEAD
-<<<<<<< HEAD
 
-           <Suspense fallback={<p>Loading data chart...</p>}>
-          <Chart 
-            data={immigrationDataset1}
-            title="Immigration patterns before 1980"
-            classes="text-chart-group__chart"
-          />
-=======
           <Suspense fallback={<p>Loading data chart...</p>}>
-=======
->>>>>>> b10b406 (Remove lazy and suspense from city components)
             <Chart 
               data={immigrationDataset1}
               title="Immigration patterns before 1980"
               classes="text-chart-group__chart"
             />
-<<<<<<< HEAD
->>>>>>> 79bf62b (Solve conflicts)
           </Suspense>
-=======
->>>>>>> b10b406 (Remove lazy and suspense from city components)
         </section>
 
         <section className="text-chart-group__left">
@@ -125,7 +95,6 @@ function HalifaxCity({cityInView, reference}){
               title="Top 10 languages spoken (excluding English)"
               classes="text-chart-group__chart"
             />
-
           </Suspense>
 
           <section className="text-chart-group__texts">
@@ -173,11 +142,11 @@ function HalifaxCity({cityInView, reference}){
             free admission to municipal recreation facilities and programs
             </p>
           </section>
-            <Chart
-              data={immigrationDataset2}
-              title="Immigration patterns from 2016 to 2021"
-              classes="text-chart-group__chart"
-            />
+          <Chart
+            data={immigrationDataset2}
+            title="Immigration patterns from 2016 to 2021"
+            classes="text-chart-group__chart"
+          />
         </section>
 
       </section>
