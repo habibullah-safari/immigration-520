@@ -91,11 +91,11 @@ function CalgaryCity({cityInView, reference}){
         <section className="text-chart-group__left">
 
           <Suspense fallback={<p>Loading data chart...</p>}>
-          <Chart
-            data={cityData.languages}
-            title="Top 10 languages spoken in Calgary"
-            classes="text-chart-group__chart"
-          />
+            <Chart
+              data={cityData.languages}
+              title="Top 10 languages spoken in Calgary"
+              classes="text-chart-group__chart"
+            />
           </Suspense>
           <section className="text-chart-group__texts">
             <p>
